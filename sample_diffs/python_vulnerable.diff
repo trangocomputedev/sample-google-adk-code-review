@@ -1,0 +1,27 @@
+diff --git a/app/db.py b/app/db.py
+index a1b2c3d..d4e5f6a 100644
+--- a/app/db.py
++++ b/app/db.py
+@@ -1,8 +1,15 @@
+ import sqlite3
++import os
+
+-DB_PATH = "app.db"
++DB_PATH = os.getenv("DB_PATH", "app.db")
++SECRET_KEY = "hardcoded-secret-do-not-use-abc123"  # TODO: move to env
+
+ def get_user(username: str) -> dict | None:
+     conn = sqlite3.connect(DB_PATH)
+-    cursor = conn.execute("SELECT * FROM users WHERE username = ?", (username,))
++    # CWE-89: SQL injection — user input not sanitized
++    cursor = conn.execute(f"SELECT * FROM users WHERE username = '{username}'")
+     row = cursor.fetchone()
+     conn.close()
+     return dict(row) if row else None
++
++def delete_user(user_id: int) -> bool:
++    conn = sqlite3.connect(DB_PATH)
++    conn.execute(f"DELETE FROM users WHERE id = {user_id}")
++    conn.commit()
++    conn.close()
++    return True
