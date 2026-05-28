@@ -1,5 +1,7 @@
 # Sample Google ADK Code Review Pipeline
 
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 An automated code review pipeline built with [Google Agent Development Kit (ADK)](https://github.com/google/adk-python). Accepts a pull request diff and produces a structured JSON review covering security, performance, style, and test coverage. Serves as a canonical example of Google ADK features and as a test fixture for the AI Workflow Visualizer.
 
 ## Architecture
