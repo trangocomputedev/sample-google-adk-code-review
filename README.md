@@ -101,3 +101,7 @@ sample_diffs/       # Example PR diffs for testing
 tests/
 main.py
 ```
+
+---
+
+Built by [Trango Compute](https://trango-compute.com)
